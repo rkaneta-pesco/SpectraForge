@@ -15,3 +15,21 @@ Web Audio API と HTML5 Canvas だけで作った、単一ファイルのリア�
 - 最大ピークの表示とピークホールド
 
 外部ライブラリやビルド手順は不要です。
+
+## Podmanでホストする
+
+リポジトリのルートで、次を実行します。
+
+```sh
+podman build -f container/Containerfile -t spectraforge .
+podman run --rm -p 8080:80 spectraforge
+```
+
+ブラウザで `http://localhost:8080` を開いてください。マイクの利用許可が必要になるため、`file://` で直接開く場合よりも確実にマイク入力を使えます。
+
+macOSでPodmanを初めて使う場合だけ、事前に以下を実行します。
+
+```sh
+podman machine init
+podman machine start
+```
